@@ -96,7 +96,8 @@ erDiagram
 
 ### 3.3 `profiles`
 - **Columns:**
-  - `id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE`
+  - `id uuid PRIMARY KEY DEFAULT gen_random_uuid()` *(equals initial `auth.users.id` while active; remains immutable on anonymization so historical FKs stay intact)*
+  - `auth_user_id uuid UNIQUE REFERENCES auth.users(id) ON DELETE SET NULL` *(detached to `NULL` during anonymization before deleting the Supabase Auth row)*
   - `college_id uuid NOT NULL REFERENCES colleges(id) ON DELETE RESTRICT`
   - `full_name text NOT NULL CHECK (char_length(trim(full_name)) BETWEEN 2 AND 80)`
   - `short_name text NOT NULL`
@@ -110,9 +111,10 @@ erDiagram
   - `verification_status text NOT NULL DEFAULT 'unverified' CHECK (verification_status IN ('unverified', 'domain_matched', 'pending_review', 'verified', 'suspended'))`
   - `role text NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'college_admin', 'platform_admin'))`
   - `completed_handovers integer NOT NULL DEFAULT 0 CHECK (completed_handovers >= 0)`
+  - `anonymized_at timestamptz`
   - `created_at timestamptz NOT NULL DEFAULT now()`
   - `updated_at timestamptz NOT NULL DEFAULT now()`
-- **Keys & Indexes:** `UNIQUE (id, college_id)`; `CREATE INDEX idx_profiles_college ON profiles (college_id, verification_status);`
+- **Keys & Indexes:** `UNIQUE (id, college_id)`; `CREATE INDEX idx_profiles_college ON profiles (college_id, verification_status) WHERE anonymized_at IS NULL;`; `CREATE INDEX idx_profiles_auth_user ON profiles (auth_user_id) WHERE auth_user_id IS NOT NULL;`
 
 ### 3.4 `profile_contacts`
 - `user_id uuid PRIMARY KEY`
@@ -296,8 +298,28 @@ erDiagram
 
 ---
 
-## 4. Cascade & Deletion Policy
+## 4. Cascade, Deletion & FK-Safe Anonymization Policy
 
-- `borrow_requests` enforces `ON DELETE RESTRICT` on `listing_id`, `lender_id`, and `borrower_id` so custody/dispute records cannot be wiped by deleting a listing or user.
-- Deleting a listing with zero `borrow_requests` is permitted cleanly (`listing_images`, `saved_items` cascade); listings with request history transition to `availability_status = 'archived'` via RPC instead of hard deletion.
+- `borrow_requests` enforces `ON DELETE RESTRICT` on `listing_id`, `lender_id`, and `borrower_id` (`pickup_confirmations.confirmed_by_id`, `condition_reports.reported_by_id`, and `messages.sender_id` also enforce `ON DELETE RESTRICT`) so custody/dispute records cannot be wiped by deleting a listing or user.
+- Deleting a listing with zero `borrow_requests` is permitted cleanly (`listing_images`, `saved_items` cascade); listings with request history transition to `availability_status = 'archived'` via `archive_or_delete_listing` instead of hard deletion.
 - Child transactional tables (`borrow_request_events`, `pickup_confirmations`, `condition_reports`, `conversations`, `messages`, `conversation_reads`, `notifications`) carry composite `(borrow_request_id, college_id)` FKs so tenant integrity holds even across cascades.
+
+### 4.1 FK-Safe Account Anonymization Workflow (Resolves `auth.users` FK Conflict)
+
+**Why Direct Auth Deletion Fails Otherwise:** If `profiles.id` directly referenced `auth.users(id)` with `ON DELETE CASCADE`, calling `auth.admin.deleteUser(uid)` would attempt to delete the `profiles` row and fail with `SQLSTATE 23503` whenever historical `borrow_requests`, `messages`, `pickup_confirmations`, or `condition_reports` (`ON DELETE RESTRICT`) exist.
+
+**Adopted Three-Step FK-Safe Workflow:**
+1. **Schema Decoupling (`profiles.auth_user_id`):** `profiles.id` is an immutable internal UUID (initialized to `auth.users.id` at signup) with no `ON DELETE CASCADE` to `auth.users`. Instead, `profiles.auth_user_id` holds `REFERENCES auth.users(id) ON DELETE SET NULL`, and `chk_profiles_anonymized_state` guarantees an anonymized row (`anonymized_at IS NOT NULL`) can never be re-attached (`auth_user_id IS NULL AND verification_status = 'suspended' AND avatar_path IS NULL`).
+2. **Pre-Checks & Scrubbing Inside `anonymize_user_account` RPC:**
+   - **Deterministic locking & blocking:** Locks `profiles` (`FOR UPDATE`), `profile_contacts`, owned `listings`, and all related `borrow_requests` (`ORDER BY id FOR UPDATE`) **before** re-checking blocking statuses. Rejects anonymization if any `borrow_requests` exist in `('approved', 'active', 'return_requested')`.
+   - **Settle open queue & listings:** Cancels remaining `'pending'` requests (`cancelled` event + peer notification without name) and archives all user-owned listings (`availability_status = 'archived'`).
+   - **Scrub personal data & peer notifications:** Hard-deletes `profile_contacts` (immediately scrubbing `phone_e164`), deletes user-owned `saved_items`, `notifications`, and `notification_preferences`, scrubs peer `notifications` (`borrow_request_new` / `chat_message_new`) that cached the user's `short_name`, redacts `audit_log.details` on `manual_verification_requested`, captures any `avatar_path` into `audit_log` for Stage 5B/6 Storage purge, and updates `profiles` (`full_name = 'Former Student'`, `short_name = 'Former Student'`, `initials = 'FS'`, `college_email = 'anonymized+' || id::text || '@redacted.invalid'`, blank profile text, `avatar_path = NULL`, `verification_status = 'suspended'`, `anonymized_at = now()`, `auth_user_id = NULL`).
+3. **Mandatory Server-Side Sequencing & Reconciliation:**
+   - **Required server order:** (a) Call `anonymize_user_account`, (b) verify success and read `detached_auth_user_id`, (c) only then call `supabase.auth.admin.deleteUser(detached_auth_user_id)`. Direct `auth.admin.deleteUser` calls bypassing `anonymize_user_account` are forbidden because `ON DELETE SET NULL` would leave un-scrubbed profile PII behind.
+   - **Reconciliation check:** Periodic admin / `service_role` reconciliation (`public.list_orphaned_unscrubbed_profiles()`, equivalent to `SELECT id, college_id, verification_status, created_at FROM public.profiles WHERE auth_user_id IS NULL AND anonymized_at IS NULL;`) detects any orphaned profile detached out-of-order.
+
+**Retained Records & Free-Text Handling Implications:**
+- **Preserved structural history:** `borrow_requests`, `borrow_request_events`, `pickup_confirmations`, `condition_reports`, `conversations`, `messages`, `terms_acceptance`, and `audit_log` stay intact under `"Former Student"` (`profiles.id`).
+- **Retained free-text columns:** `messages.body`, `conversations.last_message_preview`, `borrow_requests.purpose_message`, `condition_reports.notes`, and archived `listings.title`/`description` remain preserved for handover/damage dispute resolution rather than being indiscriminately wiped. Any PII voluntarily typed by a student inside those free-text fields (e.g., an inline phone number in chat) is handled post-hoc via targeted `service_role` administrative redaction logged to `audit_log`.
+- If the same student later re-registers with their campus email, Supabase creates a brand-new `auth.users.id` and `profiles.id` with zero access to the anonymized profile's history or chats.
+- Active Storage `avatar_path` deletion executes via the Stage 5B/6 Storage server handler using the logged `avatar_path_to_purge`.

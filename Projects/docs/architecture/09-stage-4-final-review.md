@@ -197,3 +197,15 @@ BorrowBox's Stage 4 documentation (`01`–`08`) is **architecturally consistent,
 2. **Before Connecting Any Production Frontend Routes to Supabase (Engineering Verification Gate):**
    - Author the remaining concrete SQL RPC bodies (`create_borrow_request`, `reject_borrow_request`, `cancel_borrow_request`, `request_borrow_return`, `confirm_borrow_return`, `mark_conversation_read`, `upsert_profile_contact`, `run_overdue_check`), plus add `p_evidence_path` prefix enforcement in `confirm_borrow_pickup`.
    - Execute and capture passing results for `supabase db reset`, pgTAP / SQL security tests (`anon` denial, `profiles` column update lock, `suspended` block, 48h `completed_at` phone cutoff, read-only terminal chat, concurrent `23P01` GiST overlap + adjacent `[start, end)` booking), and private bucket negative auth checks (`401/403` direct GET, cross-college signed URL denial).
+
+---
+
+## 13. Stage 4 Product Sign-Off Addendum (Stage 5A Authorized)
+
+The four Product Gate items in Section 12.1 were explicitly signed off:
+1. **Account Verification:** College email-domain matching required (`domain_matched`), plus manual exception/review path (`pending_review` -> `verified`).
+2. **Phone Verification:** SMS OTP deferred for MVP (`phone_verified = false`); no SMS provider added.
+3. **Account Deletion:** Replaced destructive deletion with FK-safe account anonymization (`profiles.auth_user_id REFERENCES auth.users(id) ON DELETE SET NULL`, PII scrub + active custody guard before `auth.users` deletion), documented in [02-database-schema.md](./02-database-schema.md) §3.3 & §4.1.
+4. **Pilot College:** **PCCOE, Pune** confirmed with zero fabricated email domains (`college_email_domains` seed left pending verified official domains).
+
+**Current Authorization:** **Stage 5A ONLY** (Supabase CLI foundation, 19-table PostgreSQL schema, functions/RPC foundations, and PCCOE/categories seed). **Stage 5B** (RLS policies & Storage buckets/policies), **Stage 5C** (live runtime tests), and frontend integration remain gated pending Stage 5A review.

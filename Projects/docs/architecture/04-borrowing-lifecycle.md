@@ -49,9 +49,10 @@ stateDiagram-v2
 
 ## 3. Hourly & Daily Duration Bounds (Locked Policy)
 
-- **Minimum Borrowing Duration:** **30 minutes** (`requested_end_at >= requested_start_at + interval '30 minutes'`).
-- **Maximum Borrowing Duration:** **7 days / 168 hours** (`requested_end_at <= requested_start_at + interval '168 hours'`).
+- **Minimum Borrowing Duration:** **30 minutes** (`requested_end_at >= requested_start_at + interval '30 minutes'`), subject to stricter college or listing `min_borrow_minutes` overrides.
+- **Maximum Borrowing Duration:** **7 days / 168 hours** (`requested_end_at <= requested_start_at + interval '168 hours'`), subject to stricter college or listing `max_borrow_hours` overrides.
 - **Turnaround Buffer:** **None (`0 minutes`)**. Half-open intervals `[start, end)` allow back-to-back reservations seamlessly.
+- **No Past Start Times (5-Minute Clock-Skew Grace):** Both `check_listing_availability` and `create_borrow_request` reject `requested_start_at < now() - interval '5 minutes'` so backdated or stale historical bookings cannot be created.
 - **Timezone Storage:** Stored strictly as UTC `timestamptz` in PostgreSQL; rendered in the student's `colleges.timezone` (e.g., `Asia/Kolkata`) via `Intl.DateTimeFormat`.
 
 ### 3.1 Concrete Examples & Edge Cases
@@ -69,10 +70,12 @@ stateDiagram-v2
 - **Reserved / Blocking Statuses:** `approved`, `active`, `return_requested` are indexed by the partial GiST exclusion constraint `excl_borrow_no_overlap` (`02-database-schema.md` §3.9).
 - **Non-Blocking Statuses:** `pending` requests **do not** reserve availability (multiple peers may submit overlapping pending requests). `rejected`, `cancelled`, and `completed` rows are excluded from `excl_borrow_no_overlap` so completed/cancelled history never blocks future bookings.
 
-### 4.2 Concurrent Approval Proof
+### 4.2 Concurrent Approval Proof & Global Lock-Order DAG
+To prevent both `READ COMMITTED` TOCTOU races (with anonymization or consent withdrawal) and `40P01` AB-BA deadlocks across lifecycle RPCs, every multi-table RPC acquires row locks strictly in **Tier 1 (`profiles` ordered by `id`) -> Tier 2 (`profile_contacts`) -> Tier 3 (`listings`) -> Tier 4 (`borrow_requests` ordered by `id`)**:
+
 If Borrower A requests `[10:00, 14:00)` and Borrower B requests `[12:00, 16:00)` on the same listing while `pending`, and two approval calls arrive simultaneously:
-1. Both execute `approve_borrow_request(id)` (`03-rls-security-matrix.md` §3.4).
-2. Both execute `SELECT 1 FROM listings WHERE id = v_req.listing_id FOR UPDATE`, serializing the two transactions at the listing row lock.
+1. Both execute `approve_borrow_request(id)`.
+2. Both lock borrower and lender `profiles` (`ORDER BY id FOR SHARE`), verify eligibility/non-anonymization, lock borrower `profile_contacts` (`FOR SHARE`) to verify `share_on_approval_consented = true`, and lock `listings` `FOR UPDATE`, serializing concurrent approvals for the same item before locking `borrow_requests` `FOR UPDATE`.
 3. Transaction 1 updates Request A to `'approved'` and commits; `excl_borrow_no_overlap` validates cleanly.
 4. Transaction 2 acquires the listing lock, attempts `UPDATE borrow_requests SET status = 'approved'`, and hits `excl_borrow_no_overlap` (`SQLSTATE 23P01`), rolling back and returning an overlap error to the second caller.
 
