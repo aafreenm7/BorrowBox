@@ -1,8 +1,26 @@
 -- BorrowBox Stage 5A Migration 000100
 -- Extensions, trigger helpers, and core tenancy/identity/taxonomy tables (Tables 1-6)
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-CREATE EXTENSION IF NOT EXISTS btree_gist;
+-- Extensions setup (hosted Supabase safe):
+-- Hosted Supabase pre-installs `pgcrypto` in `extensions`; `btree_gist` is typically not enabled yet.
+-- Check `pg_extension` before installing so we never relocate existing extensions or create duplicates.
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'extensions') THEN
+    CREATE SCHEMA extensions;
+  END IF;
+
+  GRANT USAGE ON SCHEMA extensions TO postgres, anon, authenticated, service_role;
+
+  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pgcrypto') THEN
+    CREATE EXTENSION pgcrypto WITH SCHEMA extensions;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'btree_gist') THEN
+    CREATE EXTENSION btree_gist WITH SCHEMA extensions;
+  END IF;
+END
+$$;
 
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS trigger

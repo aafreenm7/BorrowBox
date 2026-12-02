@@ -1,6 +1,39 @@
 -- BorrowBox Stage 5A Migration 000200
 -- Marketplace listings, borrowing lifecycle, GiST concurrency exclusion, chat, notifications & audit tables (Tables 7-19)
 
+-- Ensure `public` and the schema containing `btree_gist` (typically `extensions` on hosted Supabase,
+-- or `public` if pre-installed there) are both in search_path so `excl_borrow_no_overlap` resolves `gist_uuid_ops` and `=`.
+DO $$
+DECLARE
+  v_gist_schema text;
+  v_search_path text := COALESCE(NULLIF(btrim(current_setting('search_path')), ''), '');
+  v_new_path text;
+BEGIN
+  SELECT n.nspname INTO v_gist_schema
+  FROM pg_extension e
+  JOIN pg_namespace n ON n.oid = e.extnamespace
+  WHERE e.extname = 'btree_gist';
+
+  IF v_gist_schema IS NULL THEN
+    RAISE EXCEPTION 'Required extension btree_gist is not installed' USING ERRCODE = '42704';
+  END IF;
+
+  IF NOT (v_gist_schema = ANY (current_schemas(false))) THEN
+    v_new_path := CASE
+      WHEN v_search_path = '' THEN 'public'
+      WHEN NOT ('public' = ANY (current_schemas(false))) THEN v_search_path || ', public'
+      ELSE v_search_path
+    END;
+
+    IF v_gist_schema <> 'public' THEN
+      v_new_path := v_new_path || ', ' || quote_ident(v_gist_schema);
+    END IF;
+
+    PERFORM set_config('search_path', v_new_path, false);
+  END IF;
+END
+$$;
+
 -- 7. listings (Borrow-only student listings)
 CREATE TABLE public.listings (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

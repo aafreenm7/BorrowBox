@@ -202,8 +202,16 @@ BEGIN
     RAISE EXCEPTION 'Unauthorized or suspended account' USING ERRCODE = '42501';
   END IF;
 
+  IF v_profile.verification_status = 'pending_review' THEN
+    RAISE EXCEPTION 'Manual verification request is already pending review' USING ERRCODE = '22023';
+  END IF;
+
   IF v_profile.verification_status IN ('domain_matched', 'verified') THEN
     RAISE EXCEPTION 'Account is already verified for campus access' USING ERRCODE = '22023';
+  END IF;
+
+  IF v_profile.verification_status <> 'unverified' THEN
+    RAISE EXCEPTION 'Manual verification is only available for unverified accounts' USING ERRCODE = '22023';
   END IF;
 
   UPDATE public.profiles
@@ -1636,13 +1644,17 @@ SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
 DECLARE
+  v_jwt_role text := NULLIF(btrim(COALESCE(current_setting('request.jwt.claim.role', true), '')), '');
   v_req record;
   v_overdue_flagged_count int := 0;
   v_no_show_cancelled_count int := 0;
   v_escalated_count int := 0;
 BEGIN
-  IF current_user NOT IN ('postgres', 'supabase_admin')
-     AND COALESCE(current_setting('request.jwt.claim.role', true), '') <> 'service_role' THEN
+  -- Enforce caller role (session_user/JWT claim, NOT current_user which is always owner inside SECURITY DEFINER)
+  IF NOT (
+    v_jwt_role = 'service_role'
+    OR (v_jwt_role IS NULL AND session_user IN ('postgres', 'supabase_admin'))
+  ) THEN
     RAISE EXCEPTION 'run_overdue_check is restricted to service_role' USING ERRCODE = '42501';
   END IF;
 
@@ -1790,9 +1802,13 @@ STABLE
 SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
+DECLARE
+  v_jwt_role text := NULLIF(btrim(COALESCE(current_setting('request.jwt.claim.role', true), '')), '');
 BEGIN
-  IF current_user NOT IN ('postgres', 'supabase_admin')
-     AND COALESCE(current_setting('request.jwt.claim.role', true), '') <> 'service_role' THEN
+  IF NOT (
+    v_jwt_role = 'service_role'
+    OR (v_jwt_role IS NULL AND session_user IN ('postgres', 'supabase_admin'))
+  ) THEN
     RAISE EXCEPTION 'list_orphaned_unscrubbed_profiles is restricted to service_role' USING ERRCODE = '42501';
   END IF;
 
@@ -1811,14 +1827,15 @@ GRANT EXECUTE ON FUNCTION public.list_orphaned_unscrubbed_profiles() TO service_
 -- ---------------------------------------------------------------------------
 -- 5. FK-Safe Account Anonymization RPC (Resolves auth.users FK Conflict)
 -- ---------------------------------------------------------------------------
--- Server sequence required:
---   1) Call anonymize_user_account(...)
---   2) Confirm success and inspect detached_auth_user_id
---   3) Only then call supabase.auth.admin.deleteUser(detached_auth_user_id)
+-- Trusted server-side workflow required:
+--   1) Next.js Server Action / Route Handler verifies caller session (self or scoped college_admin)
+--   2) Server calls anonymize_user_account(...) exclusively using service_role
+--   3) Confirm success and inspect detached_auth_user_id
+--   4) Only then call supabase.auth.admin.deleteUser(detached_auth_user_id) via Admin API (never delete auth.users in SQL)
 -- Lock order: Tier 1 (profiles FOR UPDATE) -> Tier 2 (profile_contacts FOR UPDATE)
 --          -> Tier 3 (listings ORDER BY id FOR UPDATE) -> Tier 4 (borrow_requests ORDER BY id FOR UPDATE).
 CREATE OR REPLACE FUNCTION public.anonymize_user_account(
-  p_target_profile_id uuid DEFAULT NULL,
+  p_target_profile_id uuid,
   p_reason text DEFAULT 'user_requested'
 )
 RETURNS jsonb
@@ -1827,8 +1844,11 @@ SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
 DECLARE
-  v_jwt_role text := COALESCE(current_setting('request.jwt.claim.role', true), '');
-  v_caller_profile_id uuid := public.current_profile_id();
+  v_jwt_role text := NULLIF(btrim(COALESCE(current_setting('request.jwt.claim.role', true), '')), '');
+  v_is_trusted_service boolean := (
+    v_jwt_role = 'service_role'
+    OR (v_jwt_role IS NULL AND session_user IN ('postgres', 'supabase_admin'))
+  );
   v_target_id uuid;
   v_target public.profiles;
   v_detached_auth_user_id uuid;
@@ -1836,17 +1856,15 @@ DECLARE
   v_pending_req record;
   v_peer uuid;
 BEGIN
-  IF v_jwt_role = 'service_role' THEN
-    IF p_target_profile_id IS NULL THEN
-      RAISE EXCEPTION 'Target profile ID required for service_role call' USING ERRCODE = '22023';
-    END IF;
-    v_target_id := p_target_profile_id;
-  ELSE
-    IF v_caller_profile_id IS NULL THEN
-      RAISE EXCEPTION 'Authentication required' USING ERRCODE = '42501';
-    END IF;
-    v_target_id := COALESCE(p_target_profile_id, v_caller_profile_id);
+  IF NOT v_is_trusted_service THEN
+    RAISE EXCEPTION 'anonymize_user_account is restricted to service_role' USING ERRCODE = '42501';
   END IF;
+
+  IF p_target_profile_id IS NULL THEN
+    RAISE EXCEPTION 'Target profile ID is required' USING ERRCODE = '22023';
+  END IF;
+
+  v_target_id := p_target_profile_id;
 
   -- Tier 1: Lock target profile first to block concurrent onboarding/requests/approvals
   SELECT * INTO v_target
@@ -1856,12 +1874,6 @@ BEGIN
 
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Target profile not found' USING ERRCODE = 'P0002';
-  END IF;
-
-  IF v_jwt_role <> 'service_role'
-     AND v_target_id <> v_caller_profile_id
-     AND NOT public.is_college_admin(v_target.college_id) THEN
-    RAISE EXCEPTION 'Unauthorized account anonymization attempt' USING ERRCODE = '42501';
   END IF;
 
   IF v_target.anonymized_at IS NOT NULL THEN
@@ -1998,7 +2010,7 @@ BEGIN
     college_id, actor_id, action, target_table, target_id, details
   ) VALUES (
     v_target.college_id,
-    v_caller_profile_id,
+    NULL,
     'account_anonymized',
     'profiles',
     v_target_id,
@@ -2017,5 +2029,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.anonymize_user_account(uuid, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.anonymize_user_account(uuid, text) TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.anonymize_user_account(uuid, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.anonymize_user_account(uuid, text) TO service_role;
