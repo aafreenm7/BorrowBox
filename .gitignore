@@ -38,3 +38,6 @@ Thumbs.db
 
 # Editor
 .vscode/
+
+# Supabase CLI temporary files
+Projects/supabase/.temp/
