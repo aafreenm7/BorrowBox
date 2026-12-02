@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>BorrowBox</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100vh; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-container": "#316bf3", "secondary": "#0051d5", "primary-fixed": "#dae2fd", "surface": "#f8f9ff", "on-secondary-fixed-variant": "#003ea8", "on-secondary": "#ffffff", "on-primary-container": "#7c839b", "error-container": "#ffdad6", "on-background": "#0b1c30", "on-secondary-container": "#fefcff", "on-primary": "#ffffff", "on-error": "#ffffff", "outline-variant": "#c6c6cd", "surface-variant": "#d3e4fe", "on-tertiary": "#ffffff", "tertiary-container": "#001d31", "surface-container-lowest": "#ffffff", "primary-container": "#131b2e", "on-primary-fixed": "#131b2e", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "surface-container-high": "#dce9ff", "inverse-surface": "#213145", "surface-tint": "#565e74", "outline": "#76777d", "secondary-fixed-dim": "#b4c5ff", "on-surface-variant": "#45464d", "on-primary-fixed-variant": "#3f465c", "tertiary-fixed": "#cce5ff", "primary-fixed-dim": "#bec6e0", "background": "#f8f9ff", "on-secondary-fixed": "#00174b", "surface-dim": "#cbdbf5", "surface-container": "#e5eeff", "inverse-primary": "#bec6e0", "tertiary-fixed-dim": "#93ccff", "on-surface": "#0b1c30", "primary": "#000000", "on-tertiary-fixed": "#001d31", "on-tertiary-fixed-variant": "#004b73", "surface-container-highest": "#d3e4fe", "secondary-fixed": "#dbe1ff", "inverse-on-surface": "#eaf1ff", "tertiary": "#000000", "on-error-container": "#93000a", "surface-bright": "#f8f9ff", "on-tertiary-container": "#188ace" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter-mobile": "1rem", "space-xl": "2rem", "space-sm": "0.5rem", "margin": "2rem", "gutter": "1.5rem", "space-md": "1rem", "margin-mobile": "1rem", "space-lg": "1.5rem" }, fontFamily: { "display": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "metric-tabular": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "display": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }], "metric-tabular": ["16px", { lineHeight: "20px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(11,28,48,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0 flex-1"><img alt="BorrowBox Brand Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDMzwNOffI74WPTK0kS2QmtfO7xpKJNWJnRG4KvTxikaWMQXemWrLOSiW0Hk2DKW3f8IDSfYLWsDkGDAKXAfnfGb9d6HeHohF7Rix5zZl4dDHxamCpuicYdYzMQyrmLT6JJTp7vrSnUDE-6XT1oKIB_o7OS4inDfepDSOPlzYZXa5_su1MXI0yP0Y8JGvOABLoVGlcilX14X2_kin7sKk55ISCtQeXBbdEJ_YBuCWi5"/><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider truncate leading-tight">BorrowBox</span><button class="flex items-center gap-0.5 text-left group min-h-[22px] min-w-0" type="button"><span class="font-headline-sm text-body-sm text-on-surface font-semibold truncate group-hover:text-secondary transition-colors">UC Berkeley • Campus East</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant flex-shrink-0">arrow_drop_down</span></button></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="relative flex items-center justify-center pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_dV_eCsKxi1SELvSa7cHO9Qnhs9Qq_5oqohzPwIznlcI8SIh2TqYEhwh_kaQGtEZWPcszQiIMGtSnkBc0KyFp_Xdui6NRDmo6vyq2Mvb5rD27mVDzxamSx4gIahnUvskKOoeGgGMAAsvR3HZnBNvLGS5wLGxf9ZuX0lB4J7EeRGP04UYbmgCFiuvJ9WM57CRZP9zeslpRrBqz2AJqt-7GfaTpRfAXPjGHsG4-9Vo"/><span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#10B981] ring-2 ring-surface-container-lowest flex items-center justify-center text-white"><span class="material-symbols-outlined text-[10px] font-bold">check</span></span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full">
+<!-- Screen Header & Actions -->
+<div class="px-gutter-mobile pt-3 pb-3 flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex-1 min-w-0">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">Campus Wanted Board</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">Students looking for study gear, calculators &amp; lab supplies</p>
+</div>
+<button class="flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary-container text-on-secondary shadow-sm hover:bg-inverse-surface active:scale-95 transition-all text-left" id="postRequestBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="font-label-md text-label-md">Post Request</span>
+</button>
+</div>
+<!-- Live Search & Sort Bar -->
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-[20px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-11 pl-9 pr-3 rounded-lg bg-surface-container-lowest text-on-surface text-body-md placeholder:text-outline outline-none shadow-sm focus:bg-surface-container-lowest transition-all" placeholder="Search by class, e.g. Math 53, Chem 3B..." type="text"/>
+</div>
+<button aria-label="Filter options" class="w-11 h-11 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-sm hover:bg-surface-container-low transition-colors flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<!-- Campus Filter Chips (Horizontally Scrollable) -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-gutter-mobile px-gutter-mobile no-scrollbar" id="chipFilterList">
+<button class="filter-chip active-chip flex-shrink-0 h-8 px-3.5 rounded-full bg-secondary text-on-secondary font-label-md text-label-md shadow-sm transition-all flex items-center gap-1" type="button">
+<span>All Requests</span>
+<span class="px-1.5 py-0.2 rounded-full bg-on-secondary/20 text-[10px] font-bold">43</span>
+</button>
+<button class="filter-chip flex-shrink-0 h-8 px-3.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shadow-sm transition-all flex items-center gap-1" type="button">
+<span>Needed Today</span>
+<span class="text-secondary-container">⚡</span>
+</button>
+<button class="filter-chip flex-shrink-0 h-8 px-3.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shadow-sm transition-all" type="button">
+        Math &amp; CS
+      </button>
+<button class="filter-chip flex-shrink-0 h-8 px-3.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shadow-sm transition-all" type="button">
+        Chemistry
+      </button>
+<button class="filter-chip flex-shrink-0 h-8 px-3.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shadow-sm transition-all" type="button">
+        Engineering
+      </button>
+<button class="filter-chip flex-shrink-0 h-8 px-3.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shadow-sm transition-all" type="button">
+        Architecture
+      </button>
+</div>
+</div>
+<!-- Cards Feed Container -->
+<div class="px-gutter-mobile flex flex-col gap-3.5 pb-4">
+<!-- CARD 1: Urgent Calculator Request (Amber/Warm Accent) -->
+<article class="relative flex flex-col bg-surface-container-lowest rounded-xl shadow-md p-4 transition-all hover:shadow-lg">
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary to-secondary-container rounded-t-xl"></div>
+<!-- Requester & Verified Header -->
+<div class="flex items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative flex-shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait photo of Alex Rivera, an undergraduate Berkeley EECS college student with joyful curly hair, wearing a casual navy collegiate hoodie in a sunny campus courtyard with soft golden backlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf8PQ17M-zNK4VJqYHU__Z-3PdO1tPYByfITnExttxbZAt0XgnUCn9JucyUpa15r1Nf2rzIoOlu1ZDelirVHMQNzyx092UH6m7e9QUoJXAROe9irKGuvUBZNjm_TNzNs49E9umIFCs2q5HA1z6B1mKFzcLx_R8vA0tFAgVWGOiMcXbAPnsnVmSr3Ey2eoyYBXOQCP6SQ1Lm7Yxo0kJCJnKbbFnNr27rPAa7VnSems"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Alex Rivera</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-surface-container-high text-secondary text-[10px] font-bold tracking-tight">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Cal ID</span>
+</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">EECS Soph • Soda Hall Pickup</span>
+</div>
+</div>
+<button aria-label="Bookmark request" class="text-on-surface-variant hover:text-on-surface p-1 rounded-full hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<!-- Urgency Alert Bar -->
+<div class="mt-3 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-high text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[16px] text-secondary">timer</span>
+<span class="font-label-md text-label-md">Needed by Tomorrow 9:00 AM</span>
+<span class="ml-auto inline-flex items-center px-1.5 py-0.5 rounded bg-secondary text-on-secondary font-label-sm text-[10px] font-bold uppercase tracking-wider">Midterm</span>
+</div>
+<!-- Item Request Details -->
+<div class="mt-3">
+<div class="flex items-baseline justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">TI-84 Plus or TI-89 Titanium</h2>
+<span class="font-label-md text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded">Math 53</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface-variant mt-1.5">
+          Left my calculator in the library drop slot before the multivariable calculus midterm. Offering $0 (Campus Honor) &amp; will return it with 100% freshly charged AAA batteries!
+        </p>
+</div>
+<!-- Context Specs Row -->
+<div class="mt-3.5 grid grid-cols-2 gap-2 text-on-surface-variant bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">date_range</span>
+<span class="font-body-sm text-body-sm truncate">Oct 24 – Oct 25 (2 days)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">battery_charging_full</span>
+<span class="font-body-sm text-body-sm truncate">Will return charged</span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-4 pt-1 flex items-center gap-2">
+<button class="lend-action-btn flex-1 h-11 px-4 rounded-lg bg-secondary text-on-secondary font-headline-sm text-body-md font-semibold flex items-center justify-center gap-2 shadow-sm hover:bg-secondary-container active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+<span>I Have This (Lend to Alex)</span>
+</button>
+<button aria-label="Message Alex" class="w-11 h-11 rounded-lg bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+</button>
+</div>
+</article>
+<!-- CARD 2: Chem Model Kit (Standard Rigor) -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl shadow-md p-4 transition-all hover:shadow-lg">
+<!-- Requester & Verified Header -->
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative flex-shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait shot of Chloe M, an upbeat Molecular Biology college student with round tortoiseshell glasses, soft natural daylight in a bright laboratory campus hallway setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBURFJAbxNeKMNl6nKhbCBNJgkT-Ry9LPTqd9ITKgnDQqJEmS5hx1lTSXy3N2qFKLp6upUhlvlbZ9UUYmMdimZfsnnF94BV3gk_fznIxyzjWM-WnSyWR4zMePD_kzbtjCNAvysG6AgtgQItRHZtjPeN9oB4jcTv13PeL-_PCghV5gnSmCg-yczWvQwwxP7ppXDP5FSE-Ux_kLnqnMmUSPUQi6Z35TelnLWOu8PY8F4"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Chloe M.</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-surface-container-high text-secondary text-[10px] font-bold tracking-tight">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Cal ID</span>
+</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Molecular Bio '25 • Latimer Hall</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-semibold flex-shrink-0">
+<span class="material-symbols-outlined text-[13px]">schedule</span>
+<span>By Friday</span>
+</span>
+</div>
+<!-- Item Request Details -->
+<div class="mt-3">
+<div class="flex items-baseline justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">Organic Chemistry Model Kit</h2>
+<span class="font-label-md text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded">Chem 3B</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface-variant mt-1.5">
+          Darling or Prentice Hall kit preferred. Lost my molecular tetrahedral pieces right before our stereochemistry synthesis review! Can return after quiz.
+        </p>
+</div>
+<!-- Context Specs -->
+<div class="mt-3 grid grid-cols-2 gap-2 text-on-surface-variant bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">calendar_today</span>
+<span class="font-body-sm text-body-sm truncate">1 Week loan</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">local_cafe</span>
+<span class="font-body-sm text-body-sm truncate">Will buy you Boba!</span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-4 pt-1 flex items-center gap-2">
+<button class="lend-action-btn flex-1 h-11 px-4 rounded-lg bg-primary-container text-on-secondary font-headline-sm text-body-md font-semibold flex items-center justify-center gap-2 hover:bg-inverse-surface active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+<span>Lend Item to Chloe</span>
+</button>
+<button aria-label="Message Chloe" class="w-11 h-11 rounded-lg bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+</button>
+</div>
+</article>
+<!-- CARD 3: Engineering Hardware Gear -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl shadow-md p-4 transition-all hover:shadow-lg">
+<!-- Requester & Verified Header -->
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative flex-shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of Jason Tan, a young Asian male mechanical engineering student smiling with safety glasses propped on forehead in a modern campus maker space workshop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8DkseU_U6g9UZoG2ZQOsDfGUDvj1IKUfQyn5MHA5ZWhhmemE9HG3dB-MmNWOR9mQ2IybZbkWcXyR7HRfzzNEaX3VzWwxoGfWW4UZ6nyHss2QP7Od3J1RzbSrDfM_gmeeLKWdYK57DcIZ4aHFa7VpKAoVk2eWXxpt0WjCVN4CcJO4GqYm7VsBFKy6DTZtJADQqPzz_PbKB-DbaQebuf7oFbURmywbzGphDJKbvGZc"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Jason Tan</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-surface-container-high text-secondary text-[10px] font-bold tracking-tight">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Cal ID</span>
+</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">MechE '24 • Etcheverry Hall</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-semibold flex-shrink-0">
+<span class="material-symbols-outlined text-[13px]">date_range</span>
+<span>Weekend</span>
+</span>
+</div>
+<!-- Item Request Details -->
+<div class="mt-3">
+<div class="flex items-baseline justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">Digital Multimeter &amp; Breadboard Kit</h2>
+<span class="font-label-md text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded">EE 16A</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface-variant mt-1.5">
+          Need for an autonomous car breadboard circuit debug over Saturday and Sunday. Can pick up anywhere near North Gate or Cory Hall.
+        </p>
+</div>
+<!-- Context Specs -->
+<div class="mt-3 grid grid-cols-2 gap-2 text-on-surface-variant bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span class="font-body-sm text-body-sm truncate">North Campus / Cory</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="font-body-sm text-body-sm truncate">Box Deposit Verified</span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-4 pt-1 flex items-center gap-2">
+<button class="lend-action-btn flex-1 h-11 px-4 rounded-lg bg-primary-container text-on-secondary font-headline-sm text-body-md font-semibold flex items-center justify-center gap-2 hover:bg-inverse-surface active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+<span>Lend Item to Jason</span>
+</button>
+<button aria-label="Message Jason" class="w-11 h-11 rounded-lg bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+</button>
+</div>
+</article>
+<!-- CARD 4: Architecture Gear Quick Prompt -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl shadow-md p-4 transition-all hover:shadow-lg">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="relative flex-shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait photo of Maya Patel, an architecture student wearing a minimalist turtleneck at an architect drafting studio with sketchbooks and trace paper in background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgSsJholUufEGCKOF6k6bjc83EDrKKZhtgcVMlHtw5V8FsA5AUbv9ZkWiKeC-j8MfHCtBJUAxf1MG7LDGY72upuXGoP4mijjD8hN1fTasoggPtD9Bc1oOo4-5YAAcAa9r-GFu5neH9GoAJ_LehA1j4MfXO-yqv5R9jZgugY1G9pv8OEZWKZN6owc1F1kJ3sTOijj1mKYYMvAtM4LgGT3IUED_JAGE4dfGeRNqZY08"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Maya Patel</span>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-surface-container-high text-secondary text-[10px] font-bold tracking-tight">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Cal ID</span>
+</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Architecture '26 • Bauer Wurster</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-semibold flex-shrink-0">
+<span class="material-symbols-outlined text-[13px]">schedule</span>
+<span>Tonight 8 PM</span>
+</span>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">Architectural Scale Ruler &amp; Cutting Mat</h2>
+<span class="font-label-md text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded">ARCH 100A</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface-variant mt-1.5">
+          Final site model assembly in the 4th floor studio tonight. Need an extra A2 cutting mat and triangular scale ruler for 3 hours!
+        </p>
+</div>
+<div class="mt-4 pt-1 flex items-center gap-2">
+<button class="lend-action-btn flex-1 h-11 px-4 rounded-lg bg-primary-container text-on-secondary font-headline-sm text-body-md font-semibold flex items-center justify-center gap-2 hover:bg-inverse-surface active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+<span>Lend Item to Maya</span>
+</button>
+<button aria-label="Message Maya" class="w-11 h-11 rounded-lg bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+</button>
+</div>
+</article>
+</div>
+<!-- Community Impact Counter Bar -->
+<div class="px-gutter-mobile pb-6 pt-1">
+<div class="bg-surface-container-low rounded-xl p-3.5 shadow-sm flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">diversity_3</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-body-sm font-bold text-on-surface">312 campus items shared</span>
+<span class="font-label-sm text-[10px] text-secondary font-bold uppercase tracking-wider bg-surface-container-high px-1.5 py-0.2 rounded">This Semester</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant truncate mt-0.5">
+          Over <span class="font-semibold text-secondary">$18,400 saved</span> together by verified UC Berkeley students.
+        </p>
+</div>
+</div>
+</div>
+<!-- Toast Notification Container for Delighting Interaction -->
+<div class="fixed bottom-20 left-4 right-4 z-50 pointer-events-none transform translate-y-16 opacity-0 transition-all duration-300 flex items-center justify-center" id="toastNotification">
+<div class="bg-primary-container text-on-secondary px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2.5 text-body-sm font-semibold">
+<span class="material-symbols-outlined text-[20px] text-secondary-container">mark_chat_read</span>
+<span id="toastMessage">Handover request sent to Alex Rivera!</span>
+</div>
+</div>
+</div>
+<script>
+  (function initWantedBoard() {
+    // Interactive Chip Selection
+    const chips = document.querySelectorAll('.filter-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('bg-secondary', 'text-on-secondary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        chip.classList.add('bg-secondary', 'text-on-secondary');
+      });
+    });
+
+    // Lend Action Buttons Micro-interaction
+    const toast = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMessage');
+    const lendBtns = document.querySelectorAll('.lend-action-btn');
+
+    lendBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const article = btn.closest('article');
+        const studentName = article.querySelector('.font-headline-sm')?.textContent?.trim() || 'student';
+        
+        toastMsg.textContent = `Connecting you with ${studentName}! Direct chat opened.`;
+        toast.classList.remove('translate-y-16', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-16', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 3000);
+      });
+    });
+
+    // Post Request Micro-interaction
+    const postBtn = document.getElementById('postRequestBtn');
+    if (postBtn) {
+      postBtn.addEventListener('click', () => {
+        toastMsg.textContent = 'Opening fast request form... Have course code ready!';
+        toast.classList.remove('translate-y-16', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        setTimeout(() => {
+          toast.classList.add('translate-y-16', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2500);
+      });
+    }
+
+    // Auto-highlight active nav item in Shell
+    const wantedNav = document.querySelector('nav a[data-path="wanted-board"]');
+    if (wantedNav) {
+      document.querySelectorAll('nav a').forEach(a => {
+        a.classList.remove('text-secondary', 'font-semibold');
+        a.classList.add('text-on-surface-variant');
+      });
+      wantedNav.classList.remove('text-on-surface-variant');
+      wantedNav.classList.add('text-secondary', 'font-semibold');
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(11,28,48,0.06)]" data-active-classes="text-secondary font-semibold"><div class="flex items-center justify-around h-16 px-gutter-mobile relative"><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-dashboard" href="#"><span class="material-symbols-outlined text-[24px]">grid_view</span><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="browse-catalog" href="#"><span class="material-symbols-outlined text-[24px]">explore</span><span class="font-label-sm text-label-sm mt-0.5">Browse</span></a><div class="relative -top-4 flex flex-col items-center"><a class="w-13 h-13 w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-[0_8px_16px_rgba(0,81,213,0.32)] active:scale-95 transition-transform hover:bg-secondary-container" data-path="lend-post" href="#"><span class="material-symbols-outlined text-[26px]">add_box</span></a><span class="font-label-sm text-label-sm text-on-surface font-semibold mt-1">Post</span></div><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-11 transition-colors text-secondary font-semibold" data-path="wanted-board" href="#"><span class="material-symbols-outlined text-[24px]">campaign</span><span class="font-label-sm text-label-sm mt-0.5">Wanted</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-box-account" href="#"><span class="material-symbols-outlined text-[24px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">My Box</span></a></div></nav></body></html>

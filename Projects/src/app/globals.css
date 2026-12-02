@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-plus-jakarta), sans-serif;
+
+  /* BorrowBox Restrained Campus Marketplace Tokens */
+  --color-primary: #131b2e;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #131b2e;
+  --color-on-primary-container: #64748b;
+  --color-primary-fixed: #e2e8f0;
+  --color-primary-fixed-dim: #cbd5e1;
+  --color-on-primary-fixed: #131b2e;
+  --color-on-primary-fixed-variant: #334155;
+
+  --color-secondary: #0051d5;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #1d4ed8;
+  --color-on-secondary-container: #ffffff;
+  --color-secondary-fixed: #e8f0fe;
+  --color-secondary-fixed-dim: #bfdbfe;
+  --color-on-secondary-fixed: #00297a;
+  --color-on-secondary-fixed-variant: #003ea8;
+
+  --color-tertiary: #0f172a;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #0f172a;
+  --color-on-tertiary-container: #38bdf8;
+  --color-tertiary-fixed: #e0f2fe;
+  --color-tertiary-fixed-dim: #bae6fd;
+  --color-on-tertiary-fixed: #0c4a6e;
+  --color-on-tertiary-fixed-variant: #0369a1;
+
+  --color-surface: #f8f9fb;
+  --color-surface-bright: #ffffff;
+  --color-surface-dim: #e5e7eb;
+  --color-surface-tint: #475569;
+  --color-surface-variant: #eef1f6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f5f8;
+  --color-surface-container: #eceff4;
+  --color-surface-container-high: #e4e8f0;
+  --color-surface-container-highest: #dbe0eb;
+  --color-on-surface: #111827;
+  --color-on-surface-variant: #525866;
+
+  --color-background: #f8f9fb;
+  --color-on-background: #111827;
+  --color-inverse-surface: #131b2e;
+  --color-inverse-on-surface: #f8fafc;
+  --color-inverse-primary: #cbd5e1;
+
+  --color-outline: #6b7280;
+  --color-outline-variant: #e2e6ee;
+
+  --color-error: #dc2626;
+  --color-on-error: #ffffff;
+  --color-error-container: #fef2f2;
+  --color-on-error-container: #991b1b;
+
+  /* shadcn/ui Compatible Semantic Aliases mapped to BorrowBox Identity */
+  --color-foreground: #111827;
+  --color-card: #ffffff;
+  --color-card-foreground: #111827;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #111827;
+  --color-muted: #f3f5f8;
+  --color-muted-foreground: #525866;
+  --color-accent: #eef2ff;
+  --color-accent-foreground: #0051d5;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e2e6ee;
+  --color-input: #d1d5db;
+  --color-ring: #0051d5;
+
+  /* BorrowBox Semantic Transaction & Listing Status Colors */
+  --color-status-available-bg: #ecfdf5;
+  --color-status-available-fg: #065f46;
+  --color-status-available-dot: #10b981;
+
+  --color-status-pending-bg: #fffbeb;
+  --color-status-pending-fg: #92400e;
+  --color-status-pending-dot: #f59e0b;
+
+  --color-status-approved-bg: #eff6ff;
+  --color-status-approved-fg: #1d4ed8;
+
+  --color-status-rejected-bg: #fef2f2;
+  --color-status-rejected-fg: #991b1b;
+
+  --color-status-active-bg: #eef2ff;
+  --color-status-active-fg: #0051d5;
+
+  --color-status-completed-bg: #f1f5f9;
+  --color-status-completed-fg: #1e293b;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>BorrowBox</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100vh; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-container": "#316bf3", "secondary": "#0051d5", "primary-fixed": "#dae2fd", "surface": "#f8f9ff", "on-secondary-fixed-variant": "#003ea8", "on-secondary": "#ffffff", "on-primary-container": "#7c839b", "error-container": "#ffdad6", "on-background": "#0b1c30", "on-secondary-container": "#fefcff", "on-primary": "#ffffff", "on-error": "#ffffff", "outline-variant": "#c6c6cd", "surface-variant": "#d3e4fe", "on-tertiary": "#ffffff", "tertiary-container": "#001d31", "surface-container-lowest": "#ffffff", "primary-container": "#131b2e", "on-primary-fixed": "#131b2e", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "surface-container-high": "#dce9ff", "inverse-surface": "#213145", "surface-tint": "#565e74", "outline": "#76777d", "secondary-fixed-dim": "#b4c5ff", "on-surface-variant": "#45464d", "on-primary-fixed-variant": "#3f465c", "tertiary-fixed": "#cce5ff", "primary-fixed-dim": "#bec6e0", "background": "#f8f9ff", "on-secondary-fixed": "#00174b", "surface-dim": "#cbdbf5", "surface-container": "#e5eeff", "inverse-primary": "#bec6e0", "tertiary-fixed-dim": "#93ccff", "on-surface": "#0b1c30", "primary": "#000000", "on-tertiary-fixed": "#001d31", "on-tertiary-fixed-variant": "#004b73", "surface-container-highest": "#d3e4fe", "secondary-fixed": "#dbe1ff", "inverse-on-surface": "#eaf1ff", "tertiary": "#000000", "on-error-container": "#93000a", "surface-bright": "#f8f9ff", "on-tertiary-container": "#188ace" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter-mobile": "1rem", "space-xl": "2rem", "space-sm": "0.5rem", "margin": "2rem", "gutter": "1.5rem", "space-md": "1rem", "margin-mobile": "1rem", "space-lg": "1.5rem" }, fontFamily: { "display": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "metric-tabular": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "display": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }], "metric-tabular": ["16px", { lineHeight: "20px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(11,28,48,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Go Back" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="BorrowBox Brand Logo" class="h-7 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDMzwNOffI74WPTK0kS2QmtfO7xpKJNWJnRG4KvTxikaWMQXemWrLOSiW0Hk2DKW3f8IDSfYLWsDkGDAKXAfnfGb9d6HeHohF7Rix5zZl4dDHxamCpuicYdYzMQyrmLT6JJTp7vrSnUDE-6XT1oKIB_o7OS4inDfepDSOPlzYZXa5_su1MXI0yP0Y8JGvOABLoVGlcilX14X2_kin7sKk55ISCtQeXBbdEJ_YBuCWi5"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-1">Lend Post</h1></div><div class="flex items-center gap-space-xs flex-shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_dV_eCsKxi1SELvSa7cHO9Qnhs9Qq_5oqohzPwIznlcI8SIh2TqYEhwh_kaQGtEZWPcszQiIMGtSnkBc0KyFp_Xdui6NRDmo6vyq2Mvb5rD27mVDzxamSx4gIahnUvskKOoeGgGMAAsvR3HZnBNvLGS5wLGxf9ZuX0lB4J7EeRGP04UYbmgCFiuvJ9WM57CRZP9zeslpRrBqz2AJqt-7GfaTpRfAXPjGHsG4-9Vo"/></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- Sub-Header / Step Flow Indicator -->
+<div class="px-gutter-mobile py-space-sm bg-surface-container-lowest shadow-sm mb-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-on-secondary text-label-sm font-label-sm">1</span>
+<span class="font-label-md text-label-md text-on-surface">Step 1 of 2: Item Details &amp; Terms</span>
+</div>
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-secondary px-space-xs py-0.5 rounded-full bg-surface-container-high">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+        Draft Saved
+      </span>
+</div>
+<!-- Linear Progress Track -->
+<div class="w-full bg-surface-container mt-space-sm h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-300" style="width: 50%;"></div>
+</div>
+</div>
+<form class="flex flex-col gap-space-md px-gutter-mobile" onsubmit="event.preventDefault();">
+<!-- Photos Upload Section -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface">Photos &amp; Proof</label>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1 of 5 uploaded</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Add clear, unedited shots. Show exact condition, serial marks, or included cases.
+      </p>
+<!-- Thumbnails Strip -->
+<div class="flex items-center gap-space-sm pt-space-xs overflow-x-auto pb-1">
+<!-- Uploaded Photo with Cover Badge -->
+<div class="relative w-28 h-28 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container shadow-sm group">
+<img class="w-full h-full object-cover" data-alt="Close up of precision digital vernier caliper resting in its foam-padded black hardshell case on an engineering workshop workbench with fine measurement readout visible" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBryRgwBRCTHtAlk_4ooNdPlSAiJBOfP6FJvYN7gxjBF13TpLctg_kasMDs12yPjAs7FfkIfEtftOXQBp0icjWWnxoXdWB_gsHV0j88L88VkfMIA_Y8poLjB3Oug0zWV5Zg3qwTwyYBG-ieiiv7jJ7ibIycR0cyH8MkQSyyJTA7p-NIcFg8JDL3OpCv3K4Bwnilce7_O4vR0nfuefp89e2VoE5SAh-tJUyyCmYsI-U"/>
+<span class="absolute top-1.5 left-1.5 bg-primary/80 backdrop-blur-sm text-on-primary text-label-sm font-label-sm px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px] text-secondary-fixed">star</span>
+            Cover
+          </span>
+<button aria-label="Remove photo" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-primary/70 text-on-primary flex items-center justify-center opacity-90 hover:opacity-100 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[15px]">close</span>
+</button>
+<div class="absolute bottom-1 right-1 bg-surface-container-lowest/90 px-1 rounded text-label-sm font-label-sm text-on-surface flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px] text-secondary">verified</span>
+            Sharp
+          </div>
+</div>
+<!-- Add More Dropzone Button -->
+<label class="w-28 h-28 rounded-lg bg-surface-container-low flex flex-col items-center justify-center text-center p-2 cursor-pointer hover:bg-surface-container transition-colors flex-shrink-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-secondary mb-1">
+<span class="material-symbols-outlined text-[20px]">add_a_photo</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">+ Add Photo</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant leading-tight">Up to 15MB</span>
+<input accept="image/*" class="hidden" type="file"/>
+</label>
+<!-- Secondary Suggestion slot -->
+<div class="w-28 h-28 rounded-lg bg-surface-container/50 flex flex-col items-center justify-center text-center p-2 flex-shrink-0 opacity-60">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">photo_library</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-1">Serial &amp; Ports</span>
+</div>
+</div>
+<!-- Campus Pro-tip Notice -->
+<div class="mt-space-xs p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5 flex-shrink-0">lightbulb</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="font-label-sm text-label-sm text-on-surface">Campus Tip:</strong> Tools showing calibration stickers and original foam containers are requested 2.4x faster by lab mates.
+        </p>
+</div>
+</div>
+<!-- Basic Listing Info Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Title Input -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="item-title">Item Title</label>
+<span class="font-body-sm text-body-sm text-on-surface-variant">36/80</span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg px-space-md py-3 focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="item-title" placeholder="e.g. TI-84 Plus CE, Soldering Iron Kit, Nikon 50mm" type="text" value='Digital Vernier Caliper 6" Stainless'/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-[20px] text-secondary">check_circle</span>
+</div>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Department &amp; Gear Category</label>
+<div class="flex flex-wrap gap-space-xs" id="category-chips">
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-secondary text-on-secondary shadow-sm flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">precision_manufacturing</span>
+            Engineering Tools
+          </button>
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" type="button">
+            Textbooks
+          </button>
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" type="button">
+            Calculators
+          </button>
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" type="button">
+            Lab Gear
+          </button>
+<button class="px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" type="button">
+            Study Tech
+          </button>
+</div>
+</div>
+<!-- Item Condition Radios -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Item Condition</label>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Brand New -->
+<label class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-0.5 cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">Brand New</span>
+<input class="accent-secondary w-4 h-4" name="item_condition" type="radio"/>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Unopened in factory packaging</span>
+</label>
+<!-- Like New (Active) -->
+<label class="p-space-sm rounded-lg bg-surface-container-high flex flex-col gap-0.5 cursor-pointer shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Like New</span>
+<input checked="" class="accent-secondary w-4 h-4" name="item_condition" type="radio"/>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface">Flawless, barely used in lab</span>
+</label>
+<!-- Good Condition -->
+<label class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-0.5 cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">Good Condition</span>
+<input class="accent-secondary w-4 h-4" name="item_condition" type="radio"/>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Minor cosmetic signs of use</span>
+</label>
+<!-- Fair -->
+<label class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-0.5 cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">Fair</span>
+<input class="accent-secondary w-4 h-4" name="item_condition" type="radio"/>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Fully functional, visible wear</span>
+</label>
+</div>
+</div>
+<!-- Item Description Textarea -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="item-desc">Description &amp; Relevant Courses</label>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-space-md focus:outline-none focus:bg-surface-container-lowest shadow-sm leading-relaxed" id="item-desc" placeholder="Mention battery state, included adapters, course modules, or return expectations..." rows="4">Mitutoyo style 0-150mm digital caliper in protective foam case. Includes fresh LR44 battery. Accurate to 0.01mm. Great for ME 102B or Jacobs Hall maker projects.</textarea>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-right">152 characters</span>
+</div>
+</div>
+<!-- Lending Rules & Escrow Terms -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">verified_user</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Peer Lending Terms</h2>
+</div>
+<!-- Maximum Lending Period -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Max Lending Duration</label>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="py-2.5 px-space-sm rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container text-center transition-all" type="button">
+            3 Days
+          </button>
+<button class="py-2.5 px-space-sm rounded-lg font-label-md text-label-md bg-secondary text-on-secondary text-center shadow-sm flex items-center justify-center gap-1" type="button">
+<span>7 Days</span>
+<span class="text-[10px] font-label-sm px-1.5 py-0.5 rounded bg-surface-container-lowest text-secondary">Popular</span>
+</button>
+<button class="py-2.5 px-space-sm rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container text-center transition-all" type="button">
+            14 Days
+          </button>
+<button class="py-2.5 px-space-sm rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container text-center transition-all" type="button">
+            Full Semester
+          </button>
+</div>
+</div>
+<!-- Security Deposit Section -->
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">lock_reset</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Security Deposit Escrow</p>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Holds borrower accountable</p>
+</div>
+</div>
+<!-- Native-feeling Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="deposit-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<!-- Deposit Amount Field -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<span class="font-body-md text-body-md text-on-surface font-semibold">Deposit:</span>
+<div class="relative w-32">
+<span class="absolute left-3 top-2.5 text-on-surface-variant font-label-md text-label-md">$</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-metric-tabular text-metric-tabular rounded-lg pl-7 pr-3 py-2 focus:outline-none shadow-sm" type="text" value="15.00"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">USD (Refundable)</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant bg-surface-container-lowest/80 p-space-xs rounded leading-relaxed">
+          Held securely via campus peer escrow. Automatically refunded once you scan the return QR and verify condition.
+        </p>
+</div>
+<!-- Campus Handover Spot -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="handover-loc">Campus Pickup Spot</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-[20px] text-secondary">location_on</span>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg pl-10 pr-8 py-3 appearance-none focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="handover-loc">
+<option selected="">Jacobs Hall Maker Lab Lobby (or Moffitt 3rd Fl)</option>
+<option>Engineering Hall, 2nd Fl Commons</option>
+<option>Main University Library Checkpoint</option>
+<option>Chemistry Quad Patio Tables</option>
+<option>Student Union South Atrium</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-[20px] text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Action Sticky/Bottom Bar Wrapper -->
+<div class="pt-space-xs flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<button class="w-1/3 py-3 rounded-xl bg-surface-container-high font-label-md text-label-md text-on-surface hover:bg-surface-container transition-all flex items-center justify-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+          Save Draft
+        </button>
+<button class="w-2/3 py-3 rounded-xl bg-secondary hover:bg-secondary-container font-label-md text-label-md text-on-secondary shadow-md transition-all flex items-center justify-center gap-2" type="submit">
+<span>Review &amp; Publish Listing</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<p class="font-body-sm text-[11px] text-center text-on-surface-variant">
+        Listed under the Cal Student Exchange Honor Code • No listing fee
+      </p>
+</div>
+</form>
+</div>
+<script>
+  // Dynamic pill toggle interaction for category chips
+  const categoryChips = document.querySelectorAll('#category-chips button');
+  categoryChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      categoryChips.forEach(c => {
+        c.className = 'px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container transition-all';
+      });
+      chip.className = 'px-space-md py-1.5 rounded-full font-label-md text-label-md bg-secondary text-on-secondary shadow-sm flex items-center gap-1 transition-all';
+    });
+  });
+</script></main></body></html>

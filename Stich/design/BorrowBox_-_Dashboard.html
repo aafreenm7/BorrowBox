@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>BorrowBox</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100vh; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-container": "#316bf3", "secondary": "#0051d5", "primary-fixed": "#dae2fd", "surface": "#f8f9ff", "on-secondary-fixed-variant": "#003ea8", "on-secondary": "#ffffff", "on-primary-container": "#7c839b", "error-container": "#ffdad6", "on-background": "#0b1c30", "on-secondary-container": "#fefcff", "on-primary": "#ffffff", "on-error": "#ffffff", "outline-variant": "#c6c6cd", "surface-variant": "#d3e4fe", "on-tertiary": "#ffffff", "tertiary-container": "#001d31", "surface-container-lowest": "#ffffff", "primary-container": "#131b2e", "on-primary-fixed": "#131b2e", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "surface-container-high": "#dce9ff", "inverse-surface": "#213145", "surface-tint": "#565e74", "outline": "#76777d", "secondary-fixed-dim": "#b4c5ff", "on-surface-variant": "#45464d", "on-primary-fixed-variant": "#3f465c", "tertiary-fixed": "#cce5ff", "primary-fixed-dim": "#bec6e0", "background": "#f8f9ff", "on-secondary-fixed": "#00174b", "surface-dim": "#cbdbf5", "surface-container": "#e5eeff", "inverse-primary": "#bec6e0", "tertiary-fixed-dim": "#93ccff", "on-surface": "#0b1c30", "primary": "#000000", "on-tertiary-fixed": "#001d31", "on-tertiary-fixed-variant": "#004b73", "surface-container-highest": "#d3e4fe", "secondary-fixed": "#dbe1ff", "inverse-on-surface": "#eaf1ff", "tertiary": "#000000", "on-error-container": "#93000a", "surface-bright": "#f8f9ff", "on-tertiary-container": "#188ace" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "gutter-mobile": "1rem", "space-xl": "2rem", "space-sm": "0.5rem", "margin": "2rem", "gutter": "1.5rem", "space-md": "1rem", "margin-mobile": "1rem", "space-lg": "1.5rem" }, fontFamily: { "display": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "metric-tabular": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, fontSize: { "display": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }], "metric-tabular": ["16px", { lineHeight: "20px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(11,28,48,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0 flex-1"><img alt="BorrowBox Brand Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDMzwNOffI74WPTK0kS2QmtfO7xpKJNWJnRG4KvTxikaWMQXemWrLOSiW0Hk2DKW3f8IDSfYLWsDkGDAKXAfnfGb9d6HeHohF7Rix5zZl4dDHxamCpuicYdYzMQyrmLT6JJTp7vrSnUDE-6XT1oKIB_o7OS4inDfepDSOPlzYZXa5_su1MXI0yP0Y8JGvOABLoVGlcilX14X2_kin7sKk55ISCtQeXBbdEJ_YBuCWi5"/><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider truncate leading-tight">BorrowBox</span><button class="flex items-center gap-0.5 text-left group min-h-[22px] min-w-0" type="button"><span class="font-headline-sm text-body-sm text-on-surface font-semibold truncate group-hover:text-secondary transition-colors">UC Berkeley • Campus East</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant flex-shrink-0">arrow_drop_down</span></button></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="relative flex items-center justify-center pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_dV_eCsKxi1SELvSa7cHO9Qnhs9Qq_5oqohzPwIznlcI8SIh2TqYEhwh_kaQGtEZWPcszQiIMGtSnkBc0KyFp_Xdui6NRDmo6vyq2Mvb5rD27mVDzxamSx4gIahnUvskKOoeGgGMAAsvR3HZnBNvLGS5wLGxf9ZuX0lB4J7EeRGP04UYbmgCFiuvJ9WM57CRZP9zeslpRrBqz2AJqt-7GfaTpRfAXPjGHsG4-9Vo"/><span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#10B981] ring-2 ring-surface-container-lowest flex items-center justify-center text-white"><span class="material-symbols-outlined text-[10px] font-bold">check</span></span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-gutter-mobile space-y-space-md">
+<!-- Welcome & Profile Identity Header -->
+<section class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h1 class="font-headline-md text-headline-md text-on-surface">Hi Maya 👋</h1>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#065F46] font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Verified
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">UC Berkeley • EECS • Class of 2026</p>
+</div>
+<!-- Trust Shield Score Widget -->
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-none">Trust</span>
+<span class="font-metric-tabular text-body-sm text-secondary font-bold leading-tight">98%</span>
+</div>
+</div>
+</div>
+<!-- Active Lending & Borrowing Status Bar (Bento-style strip) -->
+<div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex flex-col items-center justify-center py-1 px-1 text-center bg-surface-container-low rounded-lg">
+<span class="font-metric-tabular text-body-md font-bold text-on-surface">1</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-tight">Active Borrow</span>
+</div>
+<div class="flex flex-col items-center justify-center py-1 px-1 text-center bg-surface-container-low rounded-lg">
+<span class="font-metric-tabular text-body-md font-bold text-secondary">2</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-tight">Lent Out</span>
+</div>
+<div class="flex flex-col items-center justify-center py-1 px-1 text-center bg-[#ECFDF5] rounded-lg">
+<span class="font-metric-tabular text-body-md font-bold text-[#065F46]">$45</span>
+<span class="font-label-sm text-[10px] text-[#065F46] uppercase tracking-tight">Saved This Term</span>
+</div>
+</div>
+</section>
+<!-- Interactive Search Bar & Filter trigger -->
+<section class="relative flex items-center gap-2">
+<div class="relative flex-1 flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-sm placeholder:text-on-surface-variant/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary transition-all" placeholder="Search textbooks, calculators, lab gear..." type="search"/>
+</div>
+<button aria-label="Filter items" class="w-11 h-11 flex-shrink-0 flex items-center justify-center rounded-xl bg-surface-container-lowest shadow-sm text-on-surface hover:text-secondary active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</section>
+<!-- Quick Actions Horizontal Scroll -->
+<section class="flex items-center gap-2 overflow-x-auto pb-1 -mx-gutter-mobile px-gutter-mobile no-scrollbar">
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm whitespace-nowrap active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[17px] text-secondary-fixed">downloading</span>
+<span>Borrow Gear</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm whitespace-nowrap active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[17px] text-secondary">inventory_2</span>
+<span>Lend an Item</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm whitespace-nowrap active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[17px] text-secondary">add_circle</span>
+<span>Post Request</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm whitespace-nowrap active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[17px] text-secondary">distance</span>
+<span>Handover Map</span>
+</button>
+</section>
+<!-- Urgent Study Requests Teaser Banner -->
+<section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary-container to-[#1a2b4c] text-on-primary p-4 shadow-sm">
+<div class="relative z-10 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 text-[11px] font-bold tracking-wide uppercase px-2 py-0.5 rounded-full bg-secondary-container/50 text-white">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+          Midterm Sprint
+        </span>
+<span class="font-body-sm text-body-sm text-on-primary-container">6 requests near Evans Hall</span>
+</div>
+<p class="font-headline-sm text-body-md font-semibold text-white leading-snug">
+        2 students urgently need a Chem 3A model kit today!
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex -space-x-1.5 overflow-hidden">
+<div class="inline-block h-6 w-6 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold flex items-center justify-center ring-2 ring-primary-container">JK</div>
+<div class="inline-block h-6 w-6 rounded-full bg-surface-variant text-on-surface text-[10px] font-bold flex items-center justify-center ring-2 ring-primary-container">AL</div>
+<div class="inline-block h-6 w-6 rounded-full bg-[#ECFDF5] text-[#065F46] text-[10px] font-bold flex items-center justify-center ring-2 ring-primary-container">+4</div>
+</div>
+<button class="px-3 py-1.5 rounded-xl bg-secondary hover:bg-secondary-container text-on-secondary font-label-md text-label-md active:scale-95 transition-transform shadow">
+          Lend &amp; Help
+        </button>
+</div>
+</div>
+</section>
+<!-- Campus Categories Horizontal Feed -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Categories</h2>
+<a class="font-label-md text-label-md text-secondary hover:underline flex items-center gap-0.5" href="#">
+<span>Explore all</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="flex gap-2.5 overflow-x-auto pb-1.5 -mx-gutter-mobile px-gutter-mobile no-scrollbar">
+<!-- Textbooks -->
+<div class="flex flex-col justify-between min-w-[124px] p-3 rounded-2xl bg-surface-container-lowest shadow-sm active:scale-98 transition-transform cursor-pointer">
+<div class="w-9 h-9 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<div class="mt-3">
+<h3 class="font-label-md text-label-md text-on-surface">Textbooks</h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant">42 available</span>
+</div>
+</div>
+<!-- Calculators -->
+<div class="flex flex-col justify-between min-w-[124px] p-3 rounded-2xl bg-surface-container-lowest shadow-sm active:scale-98 transition-transform cursor-pointer">
+<div class="w-9 h-9 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">calculate</span>
+</div>
+<div class="mt-3">
+<h3 class="font-label-md text-label-md text-on-surface">Calculators</h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant">18 available</span>
+</div>
+</div>
+<!-- Lab & Medical -->
+<div class="flex flex-col justify-between min-w-[124px] p-3 rounded-2xl bg-surface-container-lowest shadow-sm active:scale-98 transition-transform cursor-pointer">
+<div class="w-9 h-9 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">science</span>
+</div>
+<div class="mt-3">
+<h3 class="font-label-md text-label-md text-on-surface">Lab &amp; Medical</h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant">27 available</span>
+</div>
+</div>
+<!-- Engineering Tools -->
+<div class="flex flex-col justify-between min-w-[124px] p-3 rounded-2xl bg-surface-container-lowest shadow-sm active:scale-98 transition-transform cursor-pointer">
+<div class="w-9 h-9 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+</div>
+<div class="mt-3">
+<h3 class="font-label-md text-label-md text-on-surface">Engineering</h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant">15 available</span>
+</div>
+</div>
+<!-- Study Tech -->
+<div class="flex flex-col justify-between min-w-[124px] p-3 rounded-2xl bg-surface-container-lowest shadow-sm active:scale-98 transition-transform cursor-pointer">
+<div class="w-9 h-9 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">devices</span>
+</div>
+<div class="mt-3">
+<h3 class="font-label-md text-label-md text-on-surface">Study Tech</h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant">34 available</span>
+</div>
+</div>
+<!-- Sports & Outdoor -->
+<div class="flex flex-col justify-between min-w-[124px] p-3 rounded-2xl bg-surface-container-lowest shadow-sm active:scale-98 transition-transform cursor-pointer">
+<div class="w-9 h-9 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">sports_tennis</span>
+</div>
+<div class="mt-3">
+<h3 class="font-label-md text-label-md text-on-surface">Sports &amp; Rec</h3>
+<span class="font-body-sm text-[11px] text-on-surface-variant">12 available</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Available Near You Listings Header -->
+<section class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Available Near You</h2>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<a class="font-label-md text-label-md text-secondary hover:underline flex items-center gap-0.5" href="#">
+<span>View all (68)</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Feed Cards Stack -->
+<div class="flex flex-col gap-space-md">
+<!-- Card 1: TI-84 Plus CE Graphing Calculator -->
+<article class="flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm overflow-hidden transition-all hover:shadow-md">
+<!-- Media Container -->
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img alt="TI-84 Plus CE Graphing Calculator resting on math homework paper with clean parabola curves plotted" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzTjjB3pliJ1fc3m87cKU7ArHSnWyM0MhH8f7V5Cvfrf6auYAzlwMGYAzIWSU90FzdinF8J27Oo3gvy9ItZXTETESn2oE7TpHYXuG53WtqE3HyEPaVD9Zk5fkl-BZ9g6s0sDhQ9YCJskpDJrhwJdh_a7urzK0WD5JUjgfRQ4_HdEVfXjs2sWevRlz0ZfA-AMZc-WlqCI0OH3ftdd1EdX_vAilRW52xitfKvY8dN7Y"/>
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-[#ECFDF5]/95 backdrop-blur-sm text-[#065F46] font-label-sm text-label-sm font-semibold shadow-xs">
+              Like New
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold shadow-xs">
+              Free Borrow
+            </span>
+</div>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors shadow-xs">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-2.5 left-3 px-2 py-0.5 rounded-md bg-inverse-surface/75 backdrop-blur-sm text-inverse-on-surface font-label-sm text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary-fixed">schedule</span>
+<span>Free for 7 days</span>
+</div>
+</div>
+<!-- Content Body -->
+<div class="flex flex-col p-4 gap-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-secondary uppercase font-semibold">Calculators &amp; STEM</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">
+                TI-84 Plus CE Graphing Calculator
+              </h3>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-metric-tabular text-headline-sm font-bold text-on-surface leading-tight">$0</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">no deposit</span>
+</div>
+</div>
+<!-- Handover & Peer Meta -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-xs flex-shrink-0">
+                MC
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate font-medium">Marcus Chen</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant flex items-center gap-0.5 truncate">
+<span class="material-symbols-outlined text-[12px] text-secondary">pin_drop</span>
+                  Evans Hall • 0.2 mi
+                </span>
+</div>
+</div>
+<button class="px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-inverse-surface active:scale-95 transition-transform flex items-center gap-1 shadow-sm" type="button">
+<span>Request</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Vollhardt Organic Chemistry Textbook -->
+<article class="flex flex-col rounded-2xl bg-surface-container-lowest shadow-sm overflow-hidden transition-all hover:shadow-md">
+<!-- Media Container -->
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img alt="Organic Chemistry textbook and lecture notes on wooden campus study desk" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjaWS4ZtC88YIjhs6JvmMKGOjkEKMa3A5xoPNDpELcqXsK7nPXnS3jEPzRlIAP2Ev3wOiMP8d6N7bytLadCzihPbxZ9Bl6exSlj8uMi0Pd9y6T718axSOm-RMx3CoCmBDfgH7Aci42urzJty9J_YpCakxMtraQ_B-VtBZWFWSOVfb6dXt0A_pOlkoECrPIXE4BHDIvv13DaWVPFl7o96XF8jJs0YRi3Wdcx7Bt-jM"/>
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-sm text-label-sm font-semibold shadow-xs">
+              Good Condition
+            </span>
+</div>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors shadow-xs">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-2.5 left-3 px-2 py-0.5 rounded-md bg-inverse-surface/75 backdrop-blur-sm text-inverse-on-surface font-label-sm text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary-fixed">calendar_today</span>
+<span>Available until Friday</span>
+</div>
+</div>
+<!-- Content Body -->
+<div class="flex flex-col p-4 gap-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[11px] text-secondary uppercase font-semibold">Chemistry &amp; Bio</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">
+                Vollhardt Organic Chemistry (8th Ed)
+              </h3>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-metric-tabular text-headline-sm font-bold text-on-surface leading-tight">$0</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">$15 ref. deposit</span>
+</div>
+</div>
+<!-- Handover & Peer Meta -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-[#ECFDF5] text-[#065F46] flex items-center justify-center font-bold text-xs flex-shrink-0">
+                SK
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate font-medium">Sarah K.</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant flex items-center gap-0.5 truncate">
+<span class="material-symbols-outlined text-[12px] text-secondary">pin_drop</span>
+                  Unit 1 Dorms • 0.4 mi
+                </span>
+</div>
+</div>
+<button class="px-4 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-inverse-surface active:scale-95 transition-transform flex items-center gap-1 shadow-sm" type="button">
+<span>Request</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Campus Handover Safety Callout -->
+<section class="rounded-2xl bg-surface-container p-4 flex items-start gap-3 shadow-xs">
+<div class="w-9 h-9 rounded-xl bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-label-md text-label-md text-on-surface font-bold">100% Student Verified Exchanging</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-0.5 leading-relaxed">
+        All exchanges happen in designated campus safe zones (Moffitt Library 3rd Fl, MLK Student Union, or Soda Hall atrium).
+      </p>
+</div>
+</section>
+</div>
+<script>
+  // Simple client-side micro-interaction for favoriting items
+  document.querySelectorAll('article button span.material-symbols-outlined:first-child').forEach(icon => {
+    if (icon.innerText === 'favorite') {
+      const parentBtn = icon.closest('button');
+      parentBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+        if (isFilled) {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          parentBtn.classList.remove('text-error');
+          parentBtn.classList.add('text-on-surface');
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          parentBtn.classList.add('text-error');
+          parentBtn.classList.remove('text-on-surface');
+        }
+      });
+    }
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(11,28,48,0.06)]" data-active-classes="text-secondary font-semibold"><div class="flex items-center justify-around h-16 px-gutter-mobile relative"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-11 transition-colors text-secondary font-semibold" data-path="home-dashboard" href="#"><span class="material-symbols-outlined text-[24px]">grid_view</span><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="browse-catalog" href="#"><span class="material-symbols-outlined text-[24px]">explore</span><span class="font-label-sm text-label-sm mt-0.5">Browse</span></a><div class="relative -top-4 flex flex-col items-center"><a class="w-13 h-13 w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-[0_8px_16px_rgba(0,81,213,0.32)] active:scale-95 transition-transform hover:bg-secondary-container" data-path="lend-post" href="#"><span class="material-symbols-outlined text-[26px]">add_box</span></a><span class="font-label-sm text-label-sm text-on-surface font-semibold mt-1">Post</span></div><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="wanted-board" href="#"><span class="material-symbols-outlined text-[24px]">campaign</span><span class="font-label-sm text-label-sm mt-0.5">Wanted</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-box-account" href="#"><span class="material-symbols-outlined text-[24px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">My Box</span></a></div></nav></body></html>
